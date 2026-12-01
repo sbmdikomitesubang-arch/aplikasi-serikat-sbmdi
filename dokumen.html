@@ -428,6 +428,7 @@
 
   <script>
 
+
     // ===== AMBIL ELEMEN =====
 
     const halamanDokumen = document.getElementById('halaman-dokumen');
@@ -441,16 +442,12 @@
 
     let alamatFileAktif = '';
 
-
     // ===== TOMBOL BUKA DAFTAR DOKUMEN =====
 
     tombolBuka.addEventListener('click', function () {
-
       overlayPembuka.classList.remove('aktif');
       halamanDokumen.style.display = 'block';
-
     });
-
 
     // ===== KLIK FOLDER =====
 
@@ -470,18 +467,8 @@
 
         judulDetail.textContent = nama;
 
-        // Pastikan URL sesuai dokumen yang dipilih
         linkUnduh.href = alamatFileAktif;
-
-        // Tentukan nama file hasil unduhan
-        const namaUnduhan = nama
-          .trim()
-          .replace(/\.pdf$/i, '') + '.pdf';
-
-        // Gunakan nama dokumen sebagai nama file
-        linkUnduh.setAttribute('download', namaUnduhan);
-
-        // Jangan membuka tab baru
+        linkUnduh.download = nama.trim().replace(/\.pdf$/i, '') + '.pdf';
         linkUnduh.removeAttribute('target');
 
         overlayDetail.classList.add('aktif');
@@ -490,126 +477,56 @@
 
     });
 
+    // ===== TOMBOL UNDUH =====
 
-    
-// ===== TOMBOL UNDUH DENGAN NAMA FILE ASLI =====
+    linkUnduh.addEventListener('click', function (e) {
 
-let sedangMengunduh = false;
+      if (!alamatFileAktif) {
+        e.preventDefault();
+        alert('Dokumen belum dipilih.');
+        return;
+      }
 
-linkUnduh.addEventListener('click', async function (e) {
+      // Tutup dialog setelah tautan unduhan diproses.
+      setTimeout(function () {
+        tutupDialogDokumen();
+      }, 500);
 
-  e.preventDefault();
+      // Jangan gunakan preventDefault().
+      // Biarkan browser menangani unduhan secara normal.
 
-  if (!alamatFileAktif || sedangMengunduh) {
-    return;
-  }
-
-  sedangMengunduh = true;
-
-  const namaUnduhan = judulDetail.textContent
-    .trim()
-    .replace(/\.pdf$/i, '') + '.pdf';
-
-  try {
-
-    // Ambil file PDF dari GitHub Pages
-    const response = await fetch(alamatFileAktif);
-
-    if (!response.ok) {
-      throw new Error('Gagal mengambil dokumen.');
-    }
-
-    // Ubah PDF menjadi Blob
-    const blob = await response.blob();
-
-    // Buat alamat sementara untuk file PDF
-    const urlBlob = URL.createObjectURL(blob);
-
-    // Buat tautan unduhan sementara
-    const tautanSementara = document.createElement('a');
-
-    tautanSementara.href = urlBlob;
-    tautanSementara.download = namaUnduhan;
-
-    document.body.appendChild(tautanSementara);
-
-    // Mulai unduhan
-    tautanSementara.click();
-
-    // Hapus tautan sementara
-    document.body.removeChild(tautanSementara);
-
-    // Lepaskan alamat Blob setelah proses dimulai
-    setTimeout(function () {
-      URL.revokeObjectURL(urlBlob);
-    }, 60000);
-
-    // Tutup dialog setelah unduhan dimulai
-    tutupDialogDokumen();
-
-  } catch (error) {
-
-    alert('Unduhan gagal. Silakan coba kembali.');
-
-    console.error('Kesalahan unduhan:', error);
-
-  } finally {
-
-    sedangMengunduh = false;
-
-  }
-
-});
-
+    });
 
     // ===== FUNGSI TUTUP DIALOG =====
 
     function tutupDialogDokumen() {
-
       overlayDetail.classList.remove('aktif');
-
-      // Tidak menghapus URL dan nama unduhan
-      // agar proses unduhan tidak terganggu.
-
     }
-
 
     // ===== TOMBOL CANCEL =====
 
     tombolTutup.addEventListener('click', function (e) {
-
       e.preventDefault();
       e.stopPropagation();
-
       tutupDialogDokumen();
-
     });
-
 
     // ===== KLIK DI LUAR KOTAK DETAIL =====
 
     overlayDetail.addEventListener('click', function (e) {
-
       if (e.target === overlayDetail) {
-
         tutupDialogDokumen();
-
       }
-
     });
-
 
     // ===== TOMBOL ESCAPE =====
 
     document.addEventListener('keydown', function (e) {
-
       if (e.key === 'Escape') {
-
         tutupDialogDokumen();
-
       }
-
     });
+
 
   </script>
 
