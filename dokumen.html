@@ -30,8 +30,6 @@
       margin-bottom: 3rem;
     }
 
-    /* ===== HALAMAN DAFTAR DOKUMEN ===== */
-
     #halaman-dokumen {
       display: none;
       padding: 15px;
@@ -81,8 +79,6 @@
       align-items: center;
     }
 
-    /* ===== OVERLAY UMUM ===== */
-
     .overlay {
       position: fixed;
       inset: 0;
@@ -99,8 +95,6 @@
     .overlay.aktif {
       display: flex;
     }
-
-    /* ===== DIALOG PEMBUKA DOKUMEN ===== */
 
     .kotak-pembuka {
       background: linear-gradient(180deg, #ffffff, #e3f1ff);
@@ -175,8 +169,6 @@
       background: #164a9b;
     }
 
-    /* ===== DIALOG DETAIL UNDUHAN ===== */
-
     .kotak-detail {
       background: linear-gradient(180deg, #ffffff, #0099cc);
       padding: 2rem;
@@ -198,8 +190,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* ===== TOMBOL UNDUH ===== */
-
     .tombol-unduh {
       display: inline-block;
       background-color: #008000;
@@ -208,32 +198,13 @@
       border-radius: 6px;
       text-decoration: none;
       margin-bottom: 0.8rem;
-      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      transition: background 0.2s;
       cursor: pointer;
-      font-weight: bold;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-      user-select: none;
     }
 
     .tombol-unduh:hover {
       background-color: #2e8b57;
     }
-
-    /* Efek saat disentuh HP */
-
-    .tombol-unduh:active {
-      background-color: #14532d;
-      transform: scale(0.95);
-      box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
-    }
-
-    .tombol-unduh:focus {
-      outline: 2px solid #ffffff;
-      outline-offset: 3px;
-    }
-
-    /* ===== TOMBOL CANCEL ===== */
 
     .tombol-tutup {
       display: inline-block;
@@ -262,273 +233,209 @@
         padding: 22px;
       }
     }
-
   </style>
 </head>
 
 <body>
 
-  <!-- ===== HALAMAN DAFTAR DOKUMEN ===== -->
+<div id="halaman-dokumen">
 
-  <div id="halaman-dokumen">
+  <header>
+    <img src="gambar/folder1.png" alt="Dokumen">
+    <h1>Dokumen (PDF)</h1>
+  </header>
 
-    <header>
-      <img src="gambar/folder1.png" alt="Dokumen">
-      <h1>Dokumen (PDF)</h1>
-    </header>
+  <div class="daftar-file">
 
-    <div class="daftar-file">
+    <a href="index.html" class="kembali">
+      <img src="gambar/folder 3.png" alt="Kembali">
+      Kembali ke Beranda
+    </a>
 
-      <a href="index.html" class="kembali">
-        <img src="gambar/folder 3.png" alt="Kembali">
-        Kembali ke Beranda
-      </a>
-
-      <!-- Folder 1 -->
-
-      <div class="file-item"
-        data-file="https://sbmdikomitesubang-arch.github.io/aplikasi-serikat-sbmdi/file%20pdf/Form%20HCP%20BPJS%20Reimbursement%20Generali.pdf"
-        data-nama="Form Reimbursement Generali">
-
-        <img src="gambar/folder1.png" alt="Folder" class="ikon-folder">
-        <span class="nama-file">Form Reimbursement Generali</span>
-
-      </div>
-
-      <!-- Folder 2 -->
-
-      <div class="file-item"
-        data-file="https://sbmdikomitesubang-arch.github.io/aplikasi-serikat-sbmdi/file%20pdf/Form%20Kacamata.pdf"
-        data-nama="Form Kacamata">
-
-        <img src="gambar/folder1.png" alt="Folder" class="ikon-folder">
-        <span class="nama-file">Form Kacamata</span>
-
-      </div>
-
-      <!-- Folder 3 -->
-
-      <div class="file-item"
-        data-file="https://sbmdikomitesubang-arch.github.io/aplikasi-serikat-sbmdi/file%20pdf/Form%20Teman%20Sejawat.pdf"
-        data-nama="Teman Sejawat">
-
-        <img src="gambar/folder1.png" alt="Folder" class="ikon-folder">
-        <span class="nama-file">Teman Sejawat</span>
-
-      </div>
-
-      <!-- Folder 4 -->
-
-      <div class="file-item"
-        data-file="https://sbmdikomitesubang-arch.github.io/aplikasi-serikat-sbmdi/file%20pdf/Reimbursement%20Form.pdf"
-        data-nama="Reimbursement Generali">
-
-        <img src="gambar/folder1.png" alt="Folder" class="ikon-folder">
-        <span class="nama-file">Reimbursement Generali</span>
-
-      </div>
-
-      <!-- Folder 5 -->
-
-      <div class="file-item"
-        data-file="https://sbmdikomitesubang-arch.github.io/aplikasi-serikat-sbmdi/file%20pdf/Surat%20Pernyataan%20Kacamata.pdf"
-        data-nama="Surat Pernyataan Kacamata">
-
-        <img src="gambar/folder1.png" alt="Folder" class="ikon-folder">
-        <span class="nama-file">Surat Pernyataan Kacamata</span>
-
-      </div>
-
-      <!-- Folder 6 -->
-
-      <div class="file-item"
-        data-file="https://sbmdikomitesubang-arch.github.io/aplikasi-serikat-sbmdi/file%20pdf/Coretax%20(002).pdf"
-        data-nama="Coretax (002)">
-
-        <img src="gambar/folder1.png" alt="Folder" class="ikon-folder">
-        <span class="nama-file">Coretax (002)</span>
-
-      </div>
-
-      <!-- Folder 7 -->
-
-      <div class="file-item"
-        data-file="https://sbmdikomitesubang-arch.github.io/aplikasi-serikat-sbmdi/file%20pdf/Danone-IUF%20agreements%201988-2024.pdf"
-        data-nama="Danone-IUF Agreements 1988-2024">
-
-        <img src="gambar/folder1.png" alt="Folder" class="ikon-folder">
-        <span class="nama-file">Danone-IUF Agreements 1988-2024</span>
-
-      </div>
-
-      <!-- Tambah dokumen baru di sini -->
-
+    <div class="file-item"
+      data-file="https://sbmdikomitesubang-arch.github.io/aplikasi-serikat-sbmdi/file%20pdf/Form%20HCP%20BPJS%20Reimbursement%20Generali.pdf"
+      data-nama="Form Reimbursement Generali">
+      <img src="gambar/folder1.png" alt="Folder" class="ikon-folder">
+      <span class="nama-file">Form Reimbursement Generali</span>
     </div>
+
+    <div class="file-item"
+      data-file="https://sbmdikomitesubang-arch.github.io/aplikasi-serikat-sbmdi/file%20pdf/Form%20Kacamata.pdf"
+      data-nama="Form Kacamata">
+      <img src="gambar/folder1.png" alt="Folder" class="ikon-folder">
+      <span class="nama-file">Form Kacamata</span>
+    </div>
+
+    <div class="file-item"
+      data-file="https://sbmdikomitesubang-arch.github.io/aplikasi-serikat-sbmdi/file%20pdf/Form%20Teman%20Sejawat.pdf"
+      data-nama="Teman Sejawat">
+      <img src="gambar/folder1.png" alt="Folder" class="ikon-folder">
+      <span class="nama-file">Teman Sejawat</span>
+    </div>
+
+    <div class="file-item"
+      data-file="https://sbmdikomitesubang-arch.github.io/aplikasi-serikat-sbmdi/file%20pdf/Reimbursement%20Form.pdf"
+      data-nama="Reimbursement Generali">
+      <img src="gambar/folder1.png" alt="Folder" class="ikon-folder">
+      <span class="nama-file">Reimbursement Generali</span>
+    </div>
+
+    <div class="file-item"
+      data-file="https://sbmdikomitesubang-arch.github.io/aplikasi-serikat-sbmdi/file%20pdf/Surat%20Pernyataan%20Kacamata.pdf"
+      data-nama="Surat Pernyataan Kacamata">
+      <img src="gambar/folder1.png" alt="Folder" class="ikon-folder">
+      <span class="nama-file">Surat Pernyataan Kacamata</span>
+    </div>
+
+    <div class="file-item"
+      data-file="https://sbmdikomitesubang-arch.github.io/aplikasi-serikat-sbmdi/file%20pdf/Coretax%20(002).pdf"
+      data-nama="Coretax (002)">
+      <img src="gambar/folder1.png" alt="Folder" class="ikon-folder">
+      <span class="nama-file">Coretax (002)</span>
+    </div>
+
+    <div class="file-item"
+      data-file="https://sbmdikomitesubang-arch.github.io/aplikasi-serikat-sbmdi/file%20pdf/Danone-IUF%20agreements%201988-2024.pdf"
+      data-nama="Danone-IUF Agreements 1988-2024">
+      <img src="gambar/folder1.png" alt="Folder" class="ikon-folder">
+      <span class="nama-file">Danone-IUF Agreements 1988-2024</span>
+    </div>
+
   </div>
+</div>
 
+<!-- DIALOG PEMBUKA -->
 
-  <!-- ===== DIALOG PEMBUKA DOKUMEN ===== -->
+<div class="overlay aktif" id="overlay-pembuka">
 
-  <div class="overlay aktif" id="overlay-pembuka">
+  <div class="kotak-pembuka">
 
-    <div class="kotak-pembuka">
+    <div class="ikon-pembuka">📁</div>
 
-      <div class="ikon-pembuka">📁</div>
+    <h2>DOKUMEN SBMDI</h2>
 
-      <h2>DOKUMEN SBMDI</h2>
+    <p class="deskripsi-pembuka">
+      Halaman ini menyediakan berbagai dokumen organisasi
+      yang dapat diakses dan diunduh oleh anggota sesuai kebutuhan.
+    </p>
 
-      <p class="deskripsi-pembuka">
-        Halaman ini menyediakan berbagai dokumen organisasi
-        yang dapat diakses dan diunduh oleh anggota sesuai kebutuhan.
+    <div class="informasi-anggota">
+      <h3>ⓘ Informasi untuk Anggota</h3>
+      <p>
+        Silakan pilih dan buka folder dokumen untuk menemukan
+        file yang Anda perlukan. Pastikan dokumen yang diunduh
+        sesuai dengan kebutuhan Anda.
       </p>
-
-      <div class="informasi-anggota">
-
-        <h3>ⓘ Informasi untuk Anggota</h3>
-
-        <p>
-          Silakan pilih dan buka folder dokumen untuk menemukan
-          file yang Anda perlukan. Pastikan dokumen yang diunduh
-          sesuai dengan kebutuhan Anda.
-        </p>
-
-      </div>
-
-      <button type="button" class="tombol-buka" id="tombol-buka">
-        BUKA DAFTAR DOKUMEN
-      </button>
-
     </div>
+
+    <button type="button" class="tombol-buka" id="tombol-buka">
+      BUKA DAFTAR DOKUMEN
+    </button>
+
   </div>
+</div>
 
+<!-- DIALOG DETAIL UNDUHAN -->
 
-  <!-- ===== DIALOG DETAIL UNDUHAN ===== -->
+<div class="overlay" id="overlay-detail">
 
-  <div class="overlay" id="overlay-detail">
+  <div class="kotak-detail">
 
-    <div class="kotak-detail">
+    <div class="ikon-kertas">📝</div>
 
-      <div class="ikon-kertas">📝</div>
+    <h3 id="judul-detail">Nama File</h3>
 
-      <h3 id="judul-detail">Nama File</h3>
+    <a href="#" id="link-unduh" download class="tombol-unduh">
+      Unduh Dokumen
+    </a>
 
-      <a href="#" id="link-unduh" class="tombol-unduh">
-        Unduh Dokumen
-      </a>
+    <br>
 
-      <br>
+    <button type="button" class="tombol-tutup" id="tombol-tutup">
+      Cancel
+    </button>
 
-      <button type="button" class="tombol-tutup" id="tombol-tutup">
-        Cancel
-      </button>
-
-    </div>
   </div>
+</div>
 
+<script>
 
-  <script>
+  // ===== AMBIL ELEMEN =====
 
+  const halamanDokumen = document.getElementById('halaman-dokumen');
+  const overlayPembuka = document.getElementById('overlay-pembuka');
+  const tombolBuka = document.getElementById('tombol-buka');
+  const semuaFolder = document.querySelectorAll('.file-item');
+  const overlayDetail = document.getElementById('overlay-detail');
+  const judulDetail = document.getElementById('judul-detail');
+  const linkUnduh = document.getElementById('link-unduh');
+  const tombolTutup = document.getElementById('tombol-tutup');
 
-    // ===== AMBIL ELEMEN =====
+  // ===== TOMBOL BUKA DAFTAR DOKUMEN =====
 
-    const halamanDokumen = document.getElementById('halaman-dokumen');
-    const overlayPembuka = document.getElementById('overlay-pembuka');
-    const tombolBuka = document.getElementById('tombol-buka');
-    const semuaFolder = document.querySelectorAll('.file-item');
-    const overlayDetail = document.getElementById('overlay-detail');
-    const judulDetail = document.getElementById('judul-detail');
-    const linkUnduh = document.getElementById('link-unduh');
-    const tombolTutup = document.getElementById('tombol-tutup');
+  tombolBuka.addEventListener('click', function() {
+    overlayPembuka.classList.remove('aktif');
+    halamanDokumen.style.display = 'block';
+  });
 
-    let alamatFileAktif = '';
+  // ===== KLIK FOLDER =====
 
-    // ===== TOMBOL BUKA DAFTAR DOKUMEN =====
+  semuaFolder.forEach(function(folder) {
 
-    tombolBuka.addEventListener('click', function () {
-      overlayPembuka.classList.remove('aktif');
-      halamanDokumen.style.display = 'block';
-    });
+    folder.addEventListener('click', function() {
 
-    // ===== KLIK FOLDER =====
+      const nama = this.getAttribute('data-nama');
+      const file = this.getAttribute('data-file');
 
-    semuaFolder.forEach(function (folder) {
+      judulDetail.textContent = nama;
 
-      folder.addEventListener('click', function () {
+      // Menyiapkan alamat dan nama file untuk diunduh
+      linkUnduh.href = file;
+      linkUnduh.setAttribute('download', decodeURIComponent(file.split('/').pop()));
 
-        const nama = this.getAttribute('data-nama');
-        const file = this.getAttribute('data-file');
-
-        if (!file || !nama) {
-          alert('Informasi dokumen tidak lengkap.');
-          return;
-        }
-
-        alamatFileAktif = file;
-
-        judulDetail.textContent = nama;
-
-        linkUnduh.href = alamatFileAktif;
-        linkUnduh.download = nama.trim().replace(/\.pdf$/i, '') + '.pdf';
-        linkUnduh.removeAttribute('target');
-
-        overlayDetail.classList.add('aktif');
-
-      });
+      overlayDetail.classList.add('aktif');
 
     });
 
-    // ===== TOMBOL UNDUH =====
+  });
 
-    linkUnduh.addEventListener('click', function (e) {
+  // ===== TOMBOL CANCEL =====
 
-      if (!alamatFileAktif) {
-        e.preventDefault();
-        alert('Dokumen belum dipilih.');
-        return;
-      }
+  tombolTutup.addEventListener('click', function(e) {
 
-      // Tutup dialog setelah tautan unduhan diproses.
-      setTimeout(function () {
-        tutupDialogDokumen();
-      }, 500);
+    e.preventDefault();
 
-      // Jangan gunakan preventDefault().
-      // Biarkan browser menangani unduhan secara normal.
+    overlayDetail.classList.remove('aktif');
 
-    });
+    linkUnduh.href = '#';
 
-    // ===== FUNGSI TUTUP DIALOG =====
+  });
 
-    function tutupDialogDokumen() {
+  // ===== KLIK DI LUAR KOTAK DETAIL =====
+
+  overlayDetail.addEventListener('click', function(e) {
+
+    if (e.target === overlayDetail) {
+
+      overlayDetail.classList.remove('aktif');
+
+      linkUnduh.href = '#';
+
+    }
+
+  });
+
+  // ===== TOMBOL ESCAPE =====
+
+  document.addEventListener('keydown', function(e) {
+
+    if (e.key === 'Escape') {
       overlayDetail.classList.remove('aktif');
     }
 
-    // ===== TOMBOL CANCEL =====
+  });
 
-    tombolTutup.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      tutupDialogDokumen();
-    });
-
-    // ===== KLIK DI LUAR KOTAK DETAIL =====
-
-    overlayDetail.addEventListener('click', function (e) {
-      if (e.target === overlayDetail) {
-        tutupDialogDokumen();
-      }
-    });
-
-    // ===== TOMBOL ESCAPE =====
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        tutupDialogDokumen();
-      }
-    });
-
-
-  </script>
+</script>
 
 </body>
 </html>
