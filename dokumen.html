@@ -411,6 +411,12 @@
 
   });
 
+// ===== TUTUP DIALOG SETELAH TOMBOL UNDUH DITEKAN =====
+linkUnduh.addEventListener('click', function() {
+  overlayDetail.classList.remove('aktif');
+});
+  
+
   // ===== KLIK DI LUAR KOTAK DETAIL =====
 
   overlayDetail.addEventListener('click', function(e) {
