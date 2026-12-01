@@ -381,98 +381,121 @@
 
   <script>
 
-    // ===== AMBIL ELEMEN =====
+    
+// ===== AMBIL ELEMEN =====
 
-    const halamanDokumen = document.getElementById('halaman-dokumen');
+const halamanDokumen = document.getElementById('halaman-dokumen');
+const overlayPembuka = document.getElementById('overlay-pembuka');
+const tombolBuka = document.getElementById('tombol-buka');
+const semuaFolder = document.querySelectorAll('.file-item');
+const overlayDetail = document.getElementById('overlay-detail');
+const judulDetail = document.getElementById('judul-detail');
+const linkUnduh = document.getElementById('link-unduh');
+const tombolTutup = document.getElementById('tombol-tutup');
 
-    const overlayPembuka = document.getElementById('overlay-pembuka');
-
-    const tombolBuka = document.getElementById('tombol-buka');
-
-    const semuaFolder = document.querySelectorAll('.file-item');
-
-    const overlayDetail = document.getElementById('overlay-detail');
-
-    const judulDetail = document.getElementById('judul-detail');
-
-    const linkUnduh = document.getElementById('link-unduh');
-
-    const tombolTutup = document.getElementById('tombol-tutup');
+let alamatFileAktif = '';
 
 
-    // ===== TOMBOL BUKA DAFTAR DOKUMEN =====
+// ===== TOMBOL BUKA DAFTAR DOKUMEN =====
 
-    tombolBuka.addEventListener('click', function() {
-
-      overlayPembuka.classList.remove('aktif');
-
-      halamanDokumen.style.display = 'block';
-
-    });
+tombolBuka.addEventListener('click', function () {
+  overlayPembuka.classList.remove('aktif');
+  halamanDokumen.style.display = 'block';
+});
 
 
-    // ===== KLIK FOLDER =====
+// ===== KLIK FOLDER =====
 
-    semuaFolder.forEach(function(folder) {
+semuaFolder.forEach(function (folder) {
 
-      folder.addEventListener('click', function() {
+  folder.addEventListener('click', function () {
 
-        const nama = this.getAttribute('data-nama');
+    const nama = this.getAttribute('data-nama');
+    const file = this.getAttribute('data-file');
 
-        const file = this.getAttribute('data-file');
+    if (!file) {
+      alert('Alamat dokumen tidak ditemukan.');
+      return;
+    }
 
-        judulDetail.textContent = nama;
+    alamatFileAktif = file;
 
-       // Menyiapkan alamat dan nama file untuk diunduh
-linkUnduh.href = file;
-linkUnduh.setAttribute('download', decodeURIComponent(file.split('/').pop()));
+    judulDetail.textContent = nama;
 
-overlayDetail.classList.add('aktif');
-        
-      });
+    linkUnduh.href = file;
+    linkUnduh.removeAttribute('download');
+    linkUnduh.setAttribute('target', '_blank');
+    linkUnduh.setAttribute('rel', 'noopener');
 
-    });
+    overlayDetail.classList.add('aktif');
 
+  });
 
-    // ===== TOMBOL CANCEL =====
-
-    tombolTutup.addEventListener('click', function(e) {
-
-      e.preventDefault();
-
-      overlayDetail.classList.remove('aktif');
-
-      linkUnduh.href = '#';
-
-    });
+});
 
 
-    // ===== KLIK DI LUAR KOTAK DETAIL =====
+// ===== TOMBOL UNDUH =====
 
-    overlayDetail.addEventListener('click', function(e) {
+linkUnduh.addEventListener('click', function (e) {
 
-      if (e.target === overlayDetail) {
+  if (!alamatFileAktif) {
+    e.preventDefault();
+    alert('Dokumen belum dipilih.');
+    return;
+  }
 
-        overlayDetail.classList.remove('aktif');
+  // Biarkan tautan membuka file melalui browser
+  // Android, bukan memaksakan atribut download.
 
-        linkUnduh.href = '#';
-
-      }
-
-    });
+});
 
 
-    // ===== TOMBOL ESCAPE =====
+// ===== FUNGSI TUTUP DIALOG =====
 
-    document.addEventListener('keydown', function(e) {
+function tutupDialogDokumen() {
 
-      if (e.key === 'Escape') {
+  overlayDetail.classList.remove('aktif');
 
-        overlayDetail.classList.remove('aktif');
+  linkUnduh.removeAttribute('href');
+  linkUnduh.removeAttribute('target');
 
-      }
+  alamatFileAktif = '';
 
-    });
+}
+
+
+// ===== TOMBOL CANCEL =====
+
+tombolTutup.addEventListener('click', function (e) {
+
+  e.preventDefault();
+  e.stopPropagation();
+
+  tutupDialogDokumen();
+
+});
+
+
+// ===== KLIK DI LUAR KOTAK DETAIL =====
+
+overlayDetail.addEventListener('click', function (e) {
+
+  if (e.target === overlayDetail) {
+    tutupDialogDokumen();
+  }
+
+});
+
+
+// ===== TOMBOL ESCAPE =====
+
+document.addEventListener('keydown', function (e) {
+
+  if (e.key === 'Escape') {
+    tutupDialogDokumen();
+  }
+
+});
 
   </script>
 
