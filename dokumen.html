@@ -491,32 +491,75 @@
     });
 
 
-    // ===== TOMBOL UNDUH =====
+    
+// ===== TOMBOL UNDUH DENGAN NAMA FILE ASLI =====
 
-    linkUnduh.addEventListener('click', function (e) {
+let sedangMengunduh = false;
 
-      if (!alamatFileAktif) {
+linkUnduh.addEventListener('click', async function (e) {
 
-        e.preventDefault();
-        alert('Dokumen belum dipilih.');
-        return;
+  e.preventDefault();
 
-      }
+  if (!alamatFileAktif || sedangMengunduh) {
+    return;
+  }
 
-      // Pastikan tautan tetap menunjuk file yang dipilih
-      linkUnduh.href = alamatFileAktif;
+  sedangMengunduh = true;
 
-      // Dialog ditutup setelah permintaan unduhan dimulai
-      setTimeout(function () {
+  const namaUnduhan = judulDetail.textContent
+    .trim()
+    .replace(/\.pdf$/i, '') + '.pdf';
 
-        tutupDialogDokumen();
+  try {
 
-      }, 500);
+    // Ambil file PDF dari GitHub Pages
+    const response = await fetch(alamatFileAktif);
 
-      // Tidak menggunakan preventDefault()
-      // agar proses unduhan bawaan browser tetap berjalan.
+    if (!response.ok) {
+      throw new Error('Gagal mengambil dokumen.');
+    }
 
-    });
+    // Ubah PDF menjadi Blob
+    const blob = await response.blob();
+
+    // Buat alamat sementara untuk file PDF
+    const urlBlob = URL.createObjectURL(blob);
+
+    // Buat tautan unduhan sementara
+    const tautanSementara = document.createElement('a');
+
+    tautanSementara.href = urlBlob;
+    tautanSementara.download = namaUnduhan;
+
+    document.body.appendChild(tautanSementara);
+
+    // Mulai unduhan
+    tautanSementara.click();
+
+    // Hapus tautan sementara
+    document.body.removeChild(tautanSementara);
+
+    // Lepaskan alamat Blob setelah proses dimulai
+    setTimeout(function () {
+      URL.revokeObjectURL(urlBlob);
+    }, 60000);
+
+    // Tutup dialog setelah unduhan dimulai
+    tutupDialogDokumen();
+
+  } catch (error) {
+
+    alert('Unduhan gagal. Silakan coba kembali.');
+
+    console.error('Kesalahan unduhan:', error);
+
+  } finally {
+
+    sedangMengunduh = false;
+
+  }
+
+});
 
 
     // ===== FUNGSI TUTUP DIALOG =====
