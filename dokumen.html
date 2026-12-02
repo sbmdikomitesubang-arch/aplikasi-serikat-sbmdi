@@ -107,21 +107,23 @@
     }
 
     .ikon-pembuka {
-  width: 80px;
-  height: 70px;
+  width: 65px;
+  height: 65px;
   margin: 0 auto 15px;
+  border-radius: 18px;
+  background: #dceaff;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .ikon-pembuka img {
-  width: 80px;
-  height: 60px;
+  width: 55px;
+  height: 55px;
   object-fit: contain;
   display: block;
+  margin: 0;
 }
-
     .kotak-pembuka h2 {
       color: #163c72;
       font-size: 22px;
@@ -310,11 +312,15 @@
 
 <!-- DIALOG PEMBUKA -->
 
+<!-- DIALOG PEMBUKA -->
+
 <div class="overlay aktif" id="overlay-pembuka">
 
- <div class="ikon-pembuka">
-  <img src="gambar/folder1.png" alt="Dokumen">
-</div>
+  <div class="kotak-pembuka">
+
+    <div class="ikon-pembuka">
+      <img src="gambar/folder1.png" alt="Dokumen">
+    </div>
 
     <h2>DOKUMEN SBMDI</h2>
 
@@ -338,7 +344,6 @@
 
   </div>
 </div>
-
 <!-- DIALOG DETAIL UNDUHAN -->
 
 <div class="overlay" id="overlay-detail">
