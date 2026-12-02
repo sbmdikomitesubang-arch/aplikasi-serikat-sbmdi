@@ -107,16 +107,20 @@
     }
 
     .ikon-pembuka {
-      width: 65px;
-      height: 65px;
-      margin: 0 auto 15px;
-      border-radius: 18px;
-      background: #dceaff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 35px;
-    }
+  width: 80px;
+  height: 70px;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ikon-pembuka img {
+  width: 80px;
+  height: 60px;
+  object-fit: contain;
+  display: block;
+}
 
     .kotak-pembuka h2 {
       color: #163c72;
@@ -308,9 +312,9 @@
 
 <div class="overlay aktif" id="overlay-pembuka">
 
-  <div class="kotak-pembuka">
-
-    <div class="ikon-pembuka">📁</div>
+ <div class="ikon-pembuka">
+  <img src="gambar/folder1.png" alt="Dokumen">
+</div>
 
     <h2>DOKUMEN SBMDI</h2>
 
