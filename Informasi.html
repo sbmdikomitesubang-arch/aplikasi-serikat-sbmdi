@@ -523,6 +523,51 @@ body {
   color: white;
 }
 
+/* NAVIGASI HALAMAN FILE */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 24px;
+}
+
+.pagination button {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #ffffff;
+  color: var(--blue);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: #e6f1ff;
+}
+
+.pagination button.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination-info {
+  flex-basis: 100%;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
 /* TAMPILAN KOSONG */
 .empty-state {
   display: none;
@@ -984,6 +1029,9 @@ body {
     <!-- DAFTAR FILE -->
     <div class="file-grid" id="fileGrid"></div>
 
+    <!-- NAVIGASI HALAMAN -->
+    <div class="pagination" id="pagination"></div>
+
     <!-- KONDISI KOSONG -->
     <div class="empty-state show" id="emptyState">
       <div class="empty-icon">▤</div>
@@ -1130,6 +1178,8 @@ const MAX_FILES = 20;
 
 let daftarFile = [];
 let kategoriAktif = "foto";
+const FILE_PER_HALAMAN = 10;
+let halamanAktif = 1;
 let modeHapus = false;
 let waktuPesan;
 
@@ -1304,6 +1354,7 @@ document.addEventListener("click", e => {
 document.querySelectorAll(".category-card").forEach(btn => {
   btn.addEventListener("click", () => {
     kategoriAktif = btn.dataset.category;
+    halamanAktif = 1;
 
     document.querySelectorAll(".category-card").forEach(x => {
       x.classList.toggle("active", x === btn);
@@ -1318,24 +1369,58 @@ document.querySelectorAll(".category-card").forEach(btn => {
 /* TAMPILKAN FILE */
 function tampilkanFile() {
   const pengaturan = pengaturanKategori[kategoriAktif];
-
-  document.getElementById("contentTitle").textContent = pengaturan.judul;
-  document.getElementById("contentDescription").textContent = pengaturan.keterangan;
-
   const kata = searchInput.value.trim().toLowerCase();
+  const sedangMencari = kata.length > 0;
 
-  const hasil = daftarFile.filter(f =>
-    f.kategori === kategoriAktif &&
-    (f.nama + " " + f.keterangan + " " + f.judul)
-      .toLowerCase()
-      .includes(kata)
-  );
+  if (sedangMencari) {
+    document.getElementById("contentTitle").textContent = "Hasil Pencarian";
+    document.getElementById("contentDescription").textContent =
+      'Hasil pencarian untuk "' + searchInput.value.trim() + '" dari semua kategori.';
+  } else {
+    document.getElementById("contentTitle").textContent = pengaturan.judul;
+    document.getElementById("contentDescription").textContent = pengaturan.keterangan;
+  }
+
+  // Jika ada kata pencarian, cari di seluruh kategori.
+  // Jika kolom pencarian kosong, tampilkan kategori yang sedang dipilih.
+  const hasil = daftarFile.filter(f => {
+    const cocokKategori = sedangMencari || f.kategori === kategoriAktif;
+    const teksCari = [
+      f.nama,
+      f.keterangan,
+      f.judul,
+      f.jenis,
+      f.kategori
+    ].join(" ").toLowerCase();
+
+    return cocokKategori && (!sedangMencari || teksCari.includes(kata));
+  });
 
   document.getElementById("fileCount").textContent = hasil.length + " File";
+
+  const totalHalaman = Math.ceil(hasil.length / FILE_PER_HALAMAN);
+  if (totalHalaman === 0) {
+    halamanAktif = 1;
+  } else if (halamanAktif > totalHalaman) {
+    halamanAktif = totalHalaman;
+  }
+
+  const awal = (halamanAktif - 1) * FILE_PER_HALAMAN;
+  const fileHalaman = hasil.slice(awal, awal + FILE_PER_HALAMAN);
+
   fileGrid.innerHTML = "";
   emptyState.classList.toggle("show", hasil.length === 0);
 
-  hasil.forEach(file => {
+  if (hasil.length === 0) {
+    emptyState.querySelector("h3").textContent =
+      sedangMencari ? "Informasi Tidak Ditemukan" : "Belum Ada Informasi";
+    emptyState.querySelector("p").textContent =
+      sedangMencari
+        ? "Tidak ada informasi yang sesuai dengan kata pencarian."
+        : "Informasi pada kategori ini belum tersedia.";
+  }
+
+  fileHalaman.forEach(file => {
     const kartu = document.createElement("div");
     kartu.className = "file-card";
 
@@ -1505,11 +1590,91 @@ function tampilkanFile() {
     fileGrid.appendChild(kartu);
   });
 
+  tampilkanPagination(totalHalaman, hasil.length);
   perbaruiModeHapus(false);
 }
 
+/* NAVIGASI HALAMAN */
+function tampilkanPagination(totalHalaman, totalFile) {
+  const pagination = document.getElementById("pagination");
+  pagination.innerHTML = "";
+
+  if (totalFile === 0) return;
+
+  const awal = (halamanAktif - 1) * FILE_PER_HALAMAN + 1;
+  const akhir = Math.min(halamanAktif * FILE_PER_HALAMAN, totalFile);
+
+  function buatTombol(teks, halamanTujuan, opsi = {}) {
+    const tombol = document.createElement("button");
+    tombol.type = "button";
+    tombol.textContent = teks;
+
+    if (opsi.aktif) {
+      tombol.classList.add("active");
+      tombol.setAttribute("aria-current", "page");
+    }
+
+    if (opsi.nonaktif) tombol.disabled = true;
+
+    tombol.addEventListener("click", () => {
+      if (halamanTujuan === halamanAktif || halamanTujuan < 1 ||
+          halamanTujuan > totalHalaman) return;
+
+      halamanAktif = halamanTujuan;
+      tampilkanFile();
+    });
+
+    pagination.appendChild(tombol);
+  }
+
+  if (totalHalaman > 1) {
+    buatTombol("‹", halamanAktif - 1, { nonaktif: halamanAktif === 1 });
+
+    // Tampilkan maksimal 5 nomor halaman di sekitar halaman aktif.
+    let mulai = Math.max(1, halamanAktif - 2);
+    let selesai = Math.min(totalHalaman, mulai + 4);
+    mulai = Math.max(1, selesai - 4);
+
+    if (mulai > 1) {
+      buatTombol("1", 1);
+      if (mulai > 2) {
+        const titik = document.createElement("span");
+        titik.textContent = "…";
+        titik.style.cssText = "padding:0 3px;color:var(--muted);";
+        pagination.appendChild(titik);
+      }
+    }
+
+    for (let nomor = mulai; nomor <= selesai; nomor++) {
+      buatTombol(String(nomor), nomor, { aktif: nomor === halamanAktif });
+    }
+
+    if (selesai < totalHalaman) {
+      if (selesai < totalHalaman - 1) {
+        const titik = document.createElement("span");
+        titik.textContent = "…";
+        titik.style.cssText = "padding:0 3px;color:var(--muted);";
+        pagination.appendChild(titik);
+      }
+      buatTombol(String(totalHalaman), totalHalaman);
+    }
+
+    buatTombol("›", halamanAktif + 1, {
+      nonaktif: halamanAktif === totalHalaman
+    });
+  }
+
+  const info = document.createElement("div");
+  info.className = "pagination-info";
+  info.textContent = "Menampilkan " + awal + "–" + akhir + " dari " + totalFile + " file";
+  pagination.appendChild(info);
+}
+
 /* PENCARIAN */
-searchInput.addEventListener("input", tampilkanFile);
+searchInput.addEventListener("input", () => {
+  halamanAktif = 1;
+  tampilkanFile();
+});
 
 /* BUKA MODAL UPLOAD */
 document.getElementById("uploadMenu").addEventListener("click", () => {
@@ -1633,6 +1798,7 @@ uploadForm.addEventListener("submit", async e => {
         : " Notifikasi belum terkirim.")
     );
 
+    halamanAktif = 1;
     await muatInformasi();
 
   } catch (err) {
@@ -1781,6 +1947,7 @@ document.getElementById("confirmDeleteAction").addEventListener("click", async (
     perbaruiModeHapus();
 
     tampilkanPesan("Informasi terpilih berhasil dihapus.");
+    halamanAktif = 1;
     await muatInformasi();
 
   } catch (err) {
