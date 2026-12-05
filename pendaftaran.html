@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pendaftaran Anggota - SBMDI</title>
+
+<style>
+:root {
+  --navy: #123b70;
+  --blue: #1769b0;
+  --sky: #e8f2ff;
+  --text: #23344d;
+  --muted: #718096;
+  --bg: #f3f7fc;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  min-height: 100vh;
+}
+
+/* HEADER */
+
+.header {
+  background: linear-gradient(135deg, #102e57, #1769b0);
+  color: white;
+  padding: 22px 20px 30px;
+  border-radius: 0 0 25px 25px;
+}
+
+
+.header h1 {
+  font-size: 22px;
+  line-height: 1.4;
+  margin-top: 25px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.header p {
+  font-size: 13px;
+  color: #dceaff;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* KONTEN */
+
+.content {
+  padding: 23px 17px;
+}
+
+
+/* KARTU */
+
+.section-card {
+  background: var(--white);
+  border: 1px solid #e5edf7;
+  border-radius: 17px;
+  padding: 20px 16px;
+  margin-bottom: 17px;
+  box-shadow: 0 4px 13px #193c6510;
+}
+
+.section-card h2 {
+  font-size: 15px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* TAUTAN */
+
+.link-placeholder {
+  border: 1px dashed #a8bfdc;
+  background: #f5f9ff;
+  border-radius: 12px;
+  padding: 17px 12px;
+  text-align: center;
+}
+
+.link-symbol {
+  font-size: 30px;
+  color: var(--blue);
+  margin-bottom: 9px;
+}
+
+.link-text {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  margin-bottom: 14px;
+}
+
+.copy-button {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  background: linear-gradient(135deg, #123b70, #1769b0);
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.copy-button:disabled {
+  background: #aab8c8;
+  cursor: not-allowed;
+}
+
+.copy-button:active:not(:disabled) {
+  transform: scale(.985);
+}
+
+.status {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #fff3d9;
+  color: #a66b13;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* QR CODE */
+
+.qr-placeholder {
+  width: 170px;
+  height: 170px;
+  margin: 5px auto 12px;
+  border: 2px dashed #a8bfdc;
+  border-radius: 12px;
+  background: #f5f9ff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #8aa2bf;
+}
+
+.qr-symbol {
+  font-size: 65px;
+  line-height: 1.2;
+}
+
+.qr-placeholder span {
+  font-size: 11px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.qr-description {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* NOTIFIKASI */
+
+.message {
+  display: none;
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 400px;
+  background: #173e70;
+  color: white;
+  padding: 14px 17px;
+  border-radius: 12px;
+  font-size: 12px;
+  text-align: center;
+  box-shadow: 0 5px 20px #0003;
+}
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: #8999ad;
+  font-size: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+
+  <header class="header">
+
+    <h1>FORMULIR PENDAFTARAN ANGGOTA BARU</h1>
+
+    <p>
+      Silakan gunakan tautan atau pindai QR Code
+      untuk menuju formulir pendaftaran anggota.
+    </p>
+
+  </header>
+
+  <!-- KONTEN -->
+
+  <main class="content">
+
+
+    <!-- TAUTAN FORMULIR -->
+
+    <section class="section-card">
+
+      <h2>LINK PENDAFTARAN</h2>
+
+      <div class="link-placeholder">
+
+        <div class="link-symbol">🔗</div>
+
+        <p class="link-text" id="teksLink">
+          Tautan formulir pendaftaran akan ditampilkan di sini.
+        </p>
+
+        <button
+          class="copy-button"
+          id="tombolSalin"
+          type="button"
+          disabled
+          onclick="salinLink()">
+          SALIN LINK
+        </button>
+
+        <span class="status" id="statusLink">
+          Segera Tersedia
+        </span>
+
+      </div>
+
+    </section>
+
+    <!-- QR CODE -->
+
+    <section class="section-card">
+
+      <h2>QR CODE PENDAFTARAN</h2>
+
+      <div class="qr-placeholder">
+
+        <div class="qr-symbol">▦</div>
+
+        <span>QR CODE</span>
+
+      </div>
+
+      <p class="qr-description">
+        QR Code akan tersedia setelah tautan formulir
+        pendaftaran selesai dibuat.
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    SBMDI Komite Subang
+  </footer>
+
+</div>
+
+<div class="message" id="pesan"></div>
+
+<script>
+
+/* =================================
+   TAUTAN FORMULIR
+
+   Isi URL_FORMULIR setelah formulir
+   online selesai dibuat.
+================================= */
+
+const URL_FORMULIR = "";
+
+
+/* =================================
+   MENYIAPKAN TAMPILAN LINK
+================================= */
+
+function siapkanLink() {
+
+  const teksLink = document.getElementById("teksLink");
+  const tombolSalin = document.getElementById("tombolSalin");
+  const statusLink = document.getElementById("statusLink");
+
+  if (URL_FORMULIR.trim() !== "") {
+
+    teksLink.textContent = URL_FORMULIR;
+    tombolSalin.disabled = false;
+
+    statusLink.textContent = "Tersedia";
+    statusLink.style.background = "#e0f5e9";
+    statusLink.style.color = "#167044";
+
+  } else {
+
+    tombolSalin.disabled = true;
+
+  }
+
+}
+
+
+/* =================================
+   SALIN LINK
+================================= */
+
+async function salinLink() {
+
+  if (!URL_FORMULIR) {
+    tampilkanPesan("Tautan formulir belum tersedia.");
+    return;
+  }
+
+  try {
+
+    await navigator.clipboard.writeText(URL_FORMULIR);
+
+    tampilkanPesan("Link berhasil disalin.");
+
+  } catch (error) {
+
+    // Alternatif untuk WebView yang tidak
+    // mendukung Clipboard API.
+
+    const area = document.createElement("textarea");
+
+    area.value = URL_FORMULIR;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+
+    document.body.appendChild(area);
+
+    area.select();
+
+    const berhasil = document.execCommand("copy");
+
+    area.remove();
+
+    if (berhasil) {
+      tampilkanPesan("Link berhasil disalin.");
+    } else {
+      tampilkanPesan("Link belum berhasil disalin.");
+    }
+
+  }
+
+}
+
+
+/* =================================
+   PESAN INFORMASI
+================================= */
+
+function tampilkanPesan(teks) {
+
+  const pesan = document.getElementById("pesan");
+
+  pesan.textContent = teks;
+  pesan.style.display = "block";
+
+  setTimeout(() => {
+    pesan.style.display = "none";
+  }, 2500);
+
+}
+
+
+/* JALANKAN HALAMAN */
+
+siapkanLink();
+
+</script>
+
+</body>
+</html>
