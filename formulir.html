@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulir Pendaftaran Anggota SBMDI</title>
+
+<style>
+:root {
+  --navy: #123b70;
+  --blue: #1769b0;
+  --sky: #e8f2ff;
+  --text: #23344d;
+  --muted: #718096;
+  --bg: #f3f7fc;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom, #4682B4 10%, #ffffff 90%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  min-height: 100vh;
+}
+
+.header {
+  background: linear-gradient(135deg, #102e57, #1769b0);
+  color: white;
+  padding: 28px 20px;
+  border-radius: 0 0 25px 25px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 21px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.header p {
+  font-size: 12px;
+  color: #dceaff;
+  line-height: 1.7;
+}
+
+.content {
+  padding: 22px 17px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e5edf7;
+  border-radius: 17px;
+  padding: 22px 17px;
+  box-shadow: 0 4px 13px #193c6510;
+}
+
+.card h2 {
+  font-size: 16px;
+  text-align: center;
+  margin-bottom: 22px;
+  color: var(--navy);
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+input {
+  width: 100%;
+  padding: 14px 12px;
+  border: 1px solid #d4dfed;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  background: white;
+  color: var(--text);
+}
+
+input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #1769b018;
+}
+
+input[readonly] {
+  background: #edf4fc;
+  color: #526982;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.info {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 7px;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #123b70, #1769b0);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.submit-button:disabled {
+  background: #9aabba;
+  cursor: not-allowed;
+}
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: #8999ad;
+  font-size: 10px;
+}
+
+.message {
+  display: none;
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 400px;
+  background: #173e70;
+  color: white;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  text-align: center;
+  z-index: 10;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="header">
+  <h1>FORMULIR PENDAFTARAN ANGGOTA BARU</h1>
+  <p>
+    Serikat Buruh Mandiri Danone Indonesia (SBMDI)
+  </p>
+</header>
+
+<main class="content">
+
+<section class="card">
+
+<h2>DATA CALON ANGGOTA</h2>
+
+<form id="formPendaftaran">
+
+  <div class="form-group">
+    <label for="nama">Nama Lengkap</label>
+    <input
+      type="text"
+      id="nama"
+      name="nama"
+      placeholder="Masukkan nama lengkap"
+      autocomplete="name"
+      required>
+  </div>
+
+  <div class="form-group">
+    <label for="jabatan">Jabatan</label>
+    <input
+      type="text"
+      id="jabatan"
+      name="jabatan"
+      placeholder="Masukkan jabatan"
+      required>
+  </div>
+
+  <div class="form-group">
+    <label for="idDanone">ID Danone</label>
+    <input
+      type="text"
+      id="idDanone"
+      name="idDanone"
+      placeholder="Masukkan ID Danone"
+      required>
+  </div>
+
+  <div class="form-group">
+    <label for="lokasi">Lokasi Kerja</label>
+    <input
+      type="text"
+      id="lokasi"
+      name="lokasi"
+      value="PT. Tirta Investama Subang - Danone Indonesia, Jl. Kampung Salam, Ds. Darmaga, Kec. Cisalak, Kab. Subang 41283"
+      readonly>
+    <p class="info">
+      Lokasi kerja telah ditentukan dan tidak perlu diisi.
+    </p>
+  </div>
+
+  <button
+    type="submit"
+    class="submit-button"
+    id="tombolKirim">
+    KIRIM PENDAFTARAN
+  </button>
+
+</form>
+
+</section>
+
+</main>
+
+<footer class="footer">
+  Infokom SBMDI Komite Subang
+</footer>
+
+</div>
+
+<div class="message" id="pesan"></div>
+
+<script>
+
+const URL_BACKEND = "https://script.google.com/macros/s/AKfycbwLwZLXXhCTfyja4N2-QiNAKo_XpdPVn9aaeUKDR1kOkZH9QNlGUuCw0dvApzb5YqCF/exec";
+
+const form = document.getElementById("formPendaftaran");
+const tombol = document.getElementById("tombolKirim");
+
+form.addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+
+  const data = {
+    nama: document.getElementById("nama").value.trim(),
+    jabatan: document.getElementById("jabatan").value.trim(),
+    idDanone: document.getElementById("idDanone").value.trim()
+  };
+
+  if (!data.nama || !data.jabatan || !data.idDanone) {
+    tampilkanPesan("Mohon lengkapi seluruh data.");
+    return;
+  }
+
+  tombol.disabled = true;
+  tombol.textContent = "MENGIRIM DATA...";
+
+  try {
+
+    await fetch(URL_BACKEND, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(data)
+    });
+
+    tampilkanPesan(
+      "Permintaan pendaftaran telah dikirim. Silakan periksa database."
+    );
+
+    form.reset();
+
+  } catch (error) {
+
+    tampilkanPesan("Pengiriman gagal. Silakan coba kembali.");
+
+  } finally {
+
+    tombol.disabled = false;
+    tombol.textContent = "KIRIM PENDAFTARAN";
+
+  }
+
+});
+
+function tampilkanPesan(teks) {
+
+  const pesan = document.getElementById("pesan");
+
+  pesan.textContent = teks;
+  pesan.style.display = "block";
+
+  setTimeout(function() {
+    pesan.style.display = "none";
+  }, 3500);
+
+}
+
+</script>
+
+</body>
+</html>
