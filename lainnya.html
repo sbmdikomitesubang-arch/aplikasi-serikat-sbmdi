@@ -34,7 +34,7 @@ body {
   max-width: 600px;
   margin: auto;
   min-height: 100vh;
-  background: var(--bg);
+  background: transparent;
 }
 
 /* HEADER */
@@ -154,6 +154,13 @@ body {
   color: var(--blue);
   border-radius: 14px;
   font-size: 23px;
+  overflow: hidden;
+}
+
+.menu-icon img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
 }
 
 .menu-info {
@@ -213,13 +220,6 @@ body {
   text-align: center;
   box-shadow: 0 5px 20px #0003;
 }
-
-.menu-icon img {
-  width: 55px;
-  height: 55px;
-  object-fit: contain;
-}
-
 </style>
 </head>
 
@@ -287,8 +287,18 @@ const daftarLayanan = [
   },
 
   {
+    id: "pengaturan-akun",
+    ikon: '<img src="gambar/akun.png" alt="Pengaturan Akun">',
+    nama: "Pengaturan Akun",
+    deskripsi:
+      "Atur nama alias untuk mempermudah login ke Aplikasi SBMDI.",
+    status: "",
+    aktif: true
+  },
+
+  {
     id: "organisasi",
-    ikon: '<img src="gambar/layanan organisasi.png" alt="layanan organisasi">',
+    ikon: '<img src="gambar/layanan organisasi.png" alt="Layanan Organisasi">',
     nama: "Layanan Organisasi",
     deskripsi:
       "Berbagai layanan tambahan untuk menunjang kebutuhan organisasi.",
@@ -298,7 +308,7 @@ const daftarLayanan = [
 
   {
     id: "tambahan",
-    ikon: '<img src="gambar/fitur tambahan.png" alt="fitur tambahan">',
+    ikon: '<img src="gambar/fitur tambahan.png" alt="Fitur Tambahan">',
     nama: "Fitur Tambahan",
     deskripsi:
       "Fitur baru yang akan dikembangkan sesuai kebutuhan anggota.",
@@ -366,6 +376,12 @@ function bukaLayanan(id) {
 
   if (id === "pendaftaran") {
     window.location.href = "pendaftaran.html";
+    return;
+  }
+
+  if (id === "pengaturan-akun") {
+    window.location.href = "pengaturan-akun.html";
+    return;
   }
 
 }
