@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengaturan Nama Alias - SBMDI</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px 15px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, #4682B4, #ffffff, #4682B4);
+  color: #23344d;
+}
+
+.container {
+  max-width: 500px;
+  margin: 25px auto;
+}
+
+.header {
+  text-align: center;
+  color: #123b70;
+  margin-bottom: 22px;
+}
+
+.header h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.header p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.panel {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 22px 20px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+}
+
+.info {
+  background: #eef5fc;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.info label {
+  display: block;
+  font-size: 12px;
+  color: #718096;
+  margin-bottom: 5px;
+}
+
+.info strong {
+  display: block;
+  font-size: 15px;
+  color: #123b70;
+  margin-bottom: 13px;
+}
+
+.info strong:last-child { margin-bottom: 0; }
+
+.field label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #123b70;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e0;
+  border-radius: 9px;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #4682B4;
+  box-shadow: 0 0 0 2px rgba(70,130,180,0.15);
+}
+
+.hint {
+  font-size: 12px;
+  color: #718096;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+.status {
+  background: #f3f7fc;
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  margin-top: 20px;
+  line-height: 1.5;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.save {
+  background: #123b70;
+  color: white;
+}
+
+.delete {
+  background: #fff0f0;
+  color: #c62828;
+}
+
+.cancel {
+  background: #e8f2ff;
+  color: #123b70;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h2>PENGATURAN NAMA ALIAS</h2>
+    <p>Aplikasi SBMDI Komite Subang</p>
+  </div>
+
+  <div class="panel">
+
+    <div class="info">
+      <label>Nama Lengkap</label>
+      <strong id="namaLengkap">Memuat data anggota...</strong>
+
+      <label>ID Share</label>
+      <strong id="idShare">Memuat...</strong>
+    </div>
+
+    <div class="field">
+      <label for="alias">Nama Alias</label>
+
+      <input
+        type="text"
+        id="alias"
+        placeholder="Masukkan nama alias"
+        maxlength="30"
+        autocomplete="off"
+        disabled
+      >
+
+      <div class="hint">
+        Gunakan nama yang mudah diingat. Alias harus unik
+        dan tidak boleh digunakan oleh anggota lain.
+        Panjang alias 3 sampai 30 karakter.
+      </div>
+    </div>
+
+    <div class="status" id="statusAlias">
+      Status: Memeriksa sesi anggota...
+    </div>
+
+    <div class="buttons">
+      <button class="save" id="tombolSimpan"
+        onclick="simpanAlias()" disabled>
+        SIMPAN ALIAS
+      </button>
+
+      <button class="delete" id="tombolHapus"
+        onclick="hapusAlias()" disabled>
+        HAPUS ALIAS
+      </button>
+
+      <button class="cancel" onclick="history.back()">
+        BATAL
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const URL_APPS_SCRIPT =
+"https://script.google.com/macros/s/AKfycbyWhCXJvf7OWFFh4z90PhoksoY7LnWBKn9ff9Q4T9kHH9ME0BVSWiOlecjZCLyKkoSG/exec";
+
+const token = localStorage.getItem("sbmdiToken");
+
+const namaEl = document.getElementById("namaLengkap");
+const idEl = document.getElementById("idShare");
+const aliasEl = document.getElementById("alias");
+const statusEl = document.getElementById("statusAlias");
+const tombolSimpan = document.getElementById("tombolSimpan");
+const tombolHapus = document.getElementById("tombolHapus");
+
+let dataAnggotaSiap = false;
+let nomorCallback = 0;
+
+function tampilkanStatus(pesan) {
+  statusEl.textContent = pesan;
+}
+
+function aturTombol(aktif) {
+  aliasEl.disabled = !aktif;
+  tombolSimpan.disabled = !aktif;
+  tombolHapus.disabled = !aktif;
+}
+
+function panggilServer(action, tambahan, selesai) {
+  const callbackName = "callbackAliasSBMDI_" + (++nomorCallback);
+  const script = document.createElement("script");
+
+  const parameter = new URLSearchParams({
+    action: action,
+    token: token,
+    callback: callbackName,
+    ...tambahan
+  });
+
+  let selesaiDipanggil = false;
+
+  function bersihkan() {
+    if (selesaiDipanggil) return;
+    selesaiDipanggil = true;
+    clearTimeout(batasWaktu);
+    script.remove();
+    delete window[callbackName];
+  }
+
+  window[callbackName] = function(hasil) {
+    bersihkan();
+    selesai(hasil);
+  };
+
+  script.onerror = function() {
+    bersihkan();
+    selesai({
+      status: "error",
+      message: "Tidak dapat menghubungi server."
+    });
+  };
+
+  const batasWaktu = setTimeout(function() {
+    bersihkan();
+    selesai({
+      status: "error",
+      message: "Server tidak memberikan jawaban. Coba kembali."
+    });
+  }, 20000);
+
+  script.src = URL_APPS_SCRIPT + "?" + parameter.toString();
+  document.body.appendChild(script);
+}
+
+function muatDataAlias() {
+  if (!token) {
+    namaEl.textContent = "-";
+    idEl.textContent = "-";
+    tampilkanStatus("Sesi login tidak ditemukan. Silakan login kembali.");
+    return;
+  }
+
+  panggilServer("ambilAlias", {}, function(hasil) {
+    if (!hasil || hasil.status !== "success") {
+      tampilkanStatus(
+        hasil && hasil.message
+          ? hasil.message
+          : "Gagal memuat data anggota."
+      );
+      return;
+    }
+
+    namaEl.textContent = hasil.nama;
+    idEl.textContent = hasil.idShare;
+    aliasEl.value = hasil.alias || "";
+
+    dataAnggotaSiap = true;
+    aturTombol(true);
+
+    if (hasil.alias) {
+      tampilkanStatus("Alias tersimpan: " + hasil.alias);
+    } else {
+      tampilkanStatus("Belum ada alias yang tersimpan.");
+    }
+  });
+}
+
+function simpanAlias() {
+  if (!dataAnggotaSiap) return;
+
+  const alias = aliasEl.value.trim();
+
+  if (alias.length < 3 || alias.length > 30) {
+    alert("Alias harus terdiri dari 3 sampai 30 karakter.");
+    return;
+  }
+
+  aturTombol(false);
+  tampilkanStatus("Sedang menyimpan alias...");
+
+  panggilServer("simpanAlias", { alias: alias }, function(hasil) {
+    aturTombol(true);
+
+    if (hasil && hasil.status === "success") {
+      tampilkanStatus(hasil.message);
+      alert(hasil.message);
+    } else {
+      tampilkanStatus(hasil.message || "Alias gagal disimpan.");
+      alert(hasil.message || "Alias gagal disimpan.");
+    }
+  });
+}
+
+function hapusAlias() {
+  if (!dataAnggotaSiap) return;
+
+  if (!aliasEl.value.trim()) {
+    alert("Belum ada alias untuk dihapus.");
+    return;
+  }
+
+  if (!confirm("Apakah Anda yakin ingin menghapus nama alias?")) {
+    return;
+  }
+
+  aturTombol(false);
+  tampilkanStatus("Sedang menghapus alias...");
+
+  panggilServer("hapusAlias", {}, function(hasil) {
+    aturTombol(true);
+
+    if (hasil && hasil.status === "success") {
+      aliasEl.value = "";
+      tampilkanStatus(hasil.message);
+      alert(hasil.message);
+    } else {
+      tampilkanStatus(hasil.message || "Alias gagal dihapus.");
+      alert(hasil.message || "Alias gagal dihapus.");
+    }
+  });
+}
+
+muatDataAlias();
+</script>
+
+</body>
+</html>

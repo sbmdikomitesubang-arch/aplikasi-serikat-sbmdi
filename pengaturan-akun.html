@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengaturan Akun - SBMDI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, #4682B4, #ffffff, #4682B4);
+  color: #23344d;
+  padding: 20px 15px;
+}
+
+.container {
+  max-width: 500px;
+  margin: 25px auto;
+}
+
+.header {
+  text-align: center;
+  color: #123b70;
+  margin-bottom: 22px;
+}
+
+.header h2 {
+  margin: 0 0 8px;
+  font-size: 23px;
+}
+
+.header p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.panel {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 22px 20px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+}
+
+.panel h3 {
+  color: #123b70;
+  font-size: 17px;
+  margin-top: 0;
+}
+
+.panel p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.warning {
+  background: #fff4f2;
+  border-left: 5px solid #dc3545;
+  border-radius: 9px;
+  padding: 13px;
+  margin-top: 20px;
+}
+
+.warning-title {
+  color: #c62828;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.warning p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.example {
+  background: #eef5fc;
+  border-radius: 10px;
+  padding: 13px;
+  margin-top: 15px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.buttons {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+button {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.primary {
+  background: #123b70;
+  color: white;
+}
+
+.secondary {
+  background: #e8f2ff;
+  color: #123b70;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h2>PENGATURAN AKUN</h2>
+    <p>Aplikasi SBMDI Komite Subang</p>
+  </div>
+
+  <div class="panel">
+
+    <h3>Apa Itu Nama Alias?</h3>
+
+    <p>
+      Nama alias adalah nama panggilan atau sebutan alternatif
+      yang dapat digunakan untuk masuk ke Aplikasi SBMDI.
+    </p>
+
+    <p>
+      Dengan menggunakan alias, anggota tidak harus selalu
+      mengetik nama lengkap ketika melakukan login.
+    </p>
+
+    <div class="example">
+      <strong>Contoh:</strong><br>
+      Nama Lengkap: Ahmad Rizki Pratama<br>
+      Nama Alias: Rizki
+      <br><br>
+      Login dapat menggunakan nama lengkap atau nama alias,
+      dengan ID Share yang sama.
+    </div>
+
+    <div class="warning">
+      <div class="warning-title">
+        ⚠️ PERHATIAN
+      </div>
+
+      <p>
+        Nama alias hanya berfungsi sebagai nama alternatif
+        untuk login. Nama lengkap dan ID Share tetap menjadi
+        identitas utama anggota dalam database SBMDI.
+      </p>
+
+      <p>
+        Jika lupa nama alias atau menghapusnya, anggota tetap
+        dapat login menggunakan nama lengkap dan ID Share.
+      </p>
+    </div>
+
+    <div class="buttons">
+
+      <button class="primary" onclick="lanjutPengaturan()">
+        ATUR NAMA / ALIAS
+      </button>
+
+      <button class="secondary" onclick="history.back()">
+        BATAL
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+function lanjutPengaturan() {
+  window.location.href = "pengaturan-alias.html";
+}
+</script>
+
+</body>
+</html>
