@@ -398,6 +398,9 @@
 
       if (hasil && hasil.status === "success") {
 
+        localStorage.setItem("sbmdiToken", hasil.token);
+        localStorage.setItem("sbmdiWaktuToken", Date.now().toString());
+
         tampilkanPesan("Login Berhasil", true);
         tombol.textContent = "BERHASIL";
 
