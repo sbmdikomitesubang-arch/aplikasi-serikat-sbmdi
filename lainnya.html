@@ -34,7 +34,7 @@ body {
   max-width: 600px;
   margin: auto;
   min-height: 100vh;
-  background: var(--bg);
+  background: transparent;
 }
 
 /* HEADER */
@@ -286,6 +286,16 @@ const daftarLayanan = [
     aktif: true
   },
 
+    {
+    id: "pengaturan-akun",
+    ikon: "👤",
+    nama: "Pengaturan Akun",
+    deskripsi:
+      "Atur nama alias untuk mempermudah login ke Aplikasi SBMDI.",
+    status: "",
+    aktif: true
+  },
+
   {
     id: "organisasi",
     ikon: '<img src="gambar/layanan organisasi.png" alt="layanan organisasi">',
@@ -366,6 +376,10 @@ function bukaLayanan(id) {
 
   if (id === "pendaftaran") {
     window.location.href = "pendaftaran.html";
+  }
+
+  if (id === "pengaturan-akun") {
+    window.location.href = "pengaturan-akun.html";
   }
 
 }
