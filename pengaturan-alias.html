@@ -312,6 +312,7 @@ function muatDataAlias() {
   });
 }
 
+
 function simpanAlias() {
   if (!dataAnggotaSiap) return;
 
@@ -329,11 +330,15 @@ function simpanAlias() {
     aturTombol(true);
 
     if (hasil && hasil.status === "success") {
-      tampilkanStatus(hasil.message);
-      alert(hasil.message);
+      tampilkanStatus("Nama Alias Berhasil Disimpan");
+      alert("Nama Alias Berhasil Disimpan");
     } else {
-      tampilkanStatus(hasil.message || "Alias gagal disimpan.");
-      alert(hasil.message || "Alias gagal disimpan.");
+      const pesan = hasil && hasil.message
+        ? hasil.message
+        : "Alias gagal disimpan.";
+
+      tampilkanStatus(pesan);
+      alert(pesan);
     }
   });
 }
